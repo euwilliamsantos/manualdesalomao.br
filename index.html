@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>O Manual de Salomão | Diagnóstico de Atratividade Comunicativa</title>
+    <meta name="description" content="Descubra qual o seu perfil de comunicação e por que suas conversas com mulheres esfriam rapidamente. Faça o teste de 10 perguntas e obtenha o diagnóstico.">
+    <!-- FontAwesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Main Style sheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Subtle Premium Background Effect -->
+    <div class="bg-overlay"></div>
+
+    <!-- Canvas for Confetti -->
+    <canvas id="confetti-canvas"></canvas>
+
+    <div class="app-container">
+        
+        <!-- Header -->
+        <header id="quiz-header">
+            <div class="logo-wrapper">
+                <span class="logo-dot"></span>
+                <span>Salomão Lab</span>
+            </div>
+        </header>
+
+        <!-- Dynamic Progress Bar (Visible during Quiz) -->
+        <div class="progress-container" id="progress-container">
+            <div class="progress-header">
+                <span class="progress-step-text" id="progress-step-text">Pergunta 1 de 10</span>
+                <span class="progress-percentage" id="progress-percentage">10%</span>
+            </div>
+            <div class="progress-track">
+                <div class="progress-fill" id="progress-fill"></div>
+            </div>
+        </div>
+
+        <main>
+            <!-- 1. TELA INICIAL (WELCOME SCREEN) -->
+            <section class="screen active" id="welcome-screen">
+                <div class="hero-box">
+                    <span class="badge-tag"><i class="fa-solid fa-bolt"></i> Análise de Perfil Masculino</span>
+                    <h1 class="headline">
+                        Por que suas conversas com mulheres <span>sempre esfriam</span> ou acabam em vácuo?
+                    </h1>
+                    <p class="subheadline">
+                        Descubra em 2 minutos os maiores bloqueios inconscientes que matam a atração nas suas mensagens e como dominá-los ainda hoje.
+                    </p>
+
+                    <!-- Interactive Mockup preview -->
+                    <div class="welcome-mockup">
+                        <div class="mock-chat-bubble">
+                            Oi, tudo bem? O que você faz de bom hoje?
+                        </div>
+                        <div class="mock-chat-bubble sent">
+                            <span class="pulse-dot" style="margin-right: 6px; width: 6px; height: 6px; background-color: white; box-shadow: none;"></span> <em>Digitando...</em>
+                        </div>
+                    </div>
+
+                    <button class="btn-premium btn-pulse-subtle" id="btn-start-quiz">
+                        INICIAR DIAGNÓSTICO
+                        <i class="fa-solid fa-chevron-right"></i>
+                    </button>
+
+                    <div class="security-note">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-2 15l-4-4 1.41-1.41L10 13.17l7.59-7.59L19 7l-9 9z"/>
+                        </svg>
+                        <span>Diagnóstico 100% Anônimo & Seguro</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 2. TELA DO QUIZ (DINAMIC QUESTIONS) -->
+            <section class="screen" id="quiz-screen">
+                <div class="question-card" id="question-card">
+                    <!-- Javascript will render question here -->
+                </div>
+            </section>
+
+            <!-- 3. TELA DE CARREGAMENTO (LOADING SCREEN) -->
+            <section class="screen" id="loading-screen">
+                <div class="loading-container">
+                    <div class="tech-loader-wrapper">
+                        <div class="loader-glow"></div>
+                        <div class="loader-ring"></div>
+                        <div class="loader-ring-active"></div>
+                        <div class="loader-ring-active-reverse"></div>
+                        <span class="loader-percentage" id="loader-percentage">0%</span>
+                    </div>
+                    
+                    <h2 class="headline" style="font-size: 1.5rem; max-width: 100%;">
+                        Processando seus Dados...
+                    </h2>
+
+                    <div class="loading-bar-track">
+                        <div class="loading-bar-fill" id="loading-bar-fill"></div>
+                    </div>
+
+                    <div class="loading-steps-list" id="loading-steps-list">
+                        <div class="step-item" id="step-0">
+                            <span class="step-icon">1</span>
+                            <span>Analisando suas respostas e padrão comportamental...</span>
+                        </div>
+                        <div class="step-item" id="step-1">
+                            <span class="step-icon">2</span>
+                            <span>Identificando seus maiores bloqueios na comunicação...</span>
+                        </div>
+                        <div class="step-item" id="step-2">
+                            <span class="step-icon">3</span>
+                            <span>Comparando seu perfil com mais de 5.000 homens...</span>
+                        </div>
+                        <div class="step-item" id="step-3">
+                            <span class="step-icon">4</span>
+                            <span>Detectando por que suas conversas esfriam rapidamente...</span>
+                        </div>
+                        <div class="step-item" id="step-4">
+                            <span class="step-icon">5</span>
+                            <span>Gerando seu diagnóstico de atratividade verbal...</span>
+                        </div>
+                        <div class="step-item" id="step-5">
+                            <span class="step-icon">6</span>
+                            <span>Preparando a recomendação personalizada do Manual de Salomão...</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 4. TELA DE RESULTADO (RESULT SCREEN) -->
+            <section class="screen" id="result-screen">
+                <div class="result-card">
+                    <div class="result-header">
+                        <span class="result-badge">Diagnóstico Concluído</span>
+                        <h2 class="result-profile-title" id="profile-title">
+                            Perfil: <span>O Comunicador Invisível</span>
+                        </h2>
+                    </div>
+
+                    <div class="diagnostic-grid">
+                        <!-- Diagnostic Item 1: Biggest Mistake -->
+                        <div class="diagnostic-item">
+                            <h3 class="diagnostic-title error">
+                                <i class="fa-solid fa-triangle-exclamation"></i>
+                                Seu maior erro na conversa
+                            </h3>
+                            <p class="diagnostic-desc" id="diagnostic-biggest-error">
+                                --
+                            </p>
+                        </div>
+
+                        <!-- Diagnostic Item 2: Why it happens -->
+                        <div class="diagnostic-item">
+                            <h3 class="diagnostic-title">
+                                <i class="fa-solid fa-circle-question"></i>
+                                Por que isso acontece
+                            </h3>
+                            <p class="diagnostic-desc" id="diagnostic-why-happens">
+                                --
+                            </p>
+                        </div>
+
+                        <!-- Diagnostic Item 3: How to solve -->
+                        <div class="diagnostic-item">
+                            <h3 class="diagnostic-title how-to">
+                                <i class="fa-solid fa-circle-check"></i>
+                                A Solução Definitiva
+                            </h3>
+                            <p class="diagnostic-desc" id="diagnostic-how-to-solve">
+                                --
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Sales Copy & Pitch -->
+                    <div class="product-pitch">
+                        <p class="product-intro-badge">Recomendação Única</p>
+                        <h3 class="product-name">
+                            Destrave suas conversas com o <span>O Manual de Salomão</span>
+                        </h3>
+                        <p class="product-desc">
+                            O método passo a passo detalhado para você dominar os pilares da comunicação magnética, gerar conversas envolventes e nunca mais ficar sem assunto.
+                        </p>
+
+                        <!-- Dynamic benefits based on profiles -->
+                        <div class="benefits-list" id="benefits-list">
+                            <!-- JS will populate custom benefits -->
+                        </div>
+
+                        <!-- High Converting Sales Box -->
+                        <div class="cta-box">
+                            <p class="cta-box-title">Oferta Exclusiva para o seu Perfil</p>
+                            <div class="price-display">
+                                <span class="price-old">De R$ 97,00</span>
+                                <span class="price-new">Por R$ <span>19,90</span></span>
+                            </div>
+                            
+                            <a href="https://pay.kiwify.com.br/Yj8GRHa" target="_blank" class="btn-premium btn-pulse-subtle" style="max-width: 100%; text-decoration: none;" id="btn-checkout-cta">
+                                SIM! QUERO O MANUAL DE SALOMÃO
+                                <i class="fa-solid fa-arrow-right"></i>
+                            </a>
+                            
+                            <p class="payment-subtext">
+                                <i class="fa-solid fa-shield-halved"></i> Acesso imediato pelo e-mail • Garantia incondicional de 7 dias
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer>
+            <p>&copy; 2026 O Manual de Salomão. Todos os direitos reservados.</p>
+            <p style="margin-top: 10px;">
+                <a href="#">Termos de Uso</a> • <a href="#">Políticas de Privacidade</a>
+            </p>
+        </footer>
+
+    </div>
+
+    <!-- Main JavaScript File -->
+    <script src="script.js"></script>
+</body>
+</html>
