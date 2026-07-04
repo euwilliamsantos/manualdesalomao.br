@@ -1,519 +1,389 @@
-/* ==========================================================================
-   JAVASCRIPT - QUIZ PREMIUM O MANUAL DE SALOMÃO
-   ========================================================================== */
+// ==========================================================================
+// QUIZ QUESTIONS DATA
+// ==========================================================================
+const QUESTIONS = [
+  {
+    question: "Quando você envia uma mensagem para uma mulher que te interessa, qual é a resposta mais comum que você recebe?",
+    options: [
+      { text: '"Ok", "blz", "uhum" ou respostas curtas que matam o assunto rapidamente.', category: 'C' },
+      { text: 'Um vácuo completo por horas (ou dias) que te faz se sentir invisível.', category: 'B' },
+      { text: 'Ela responde de forma amigável, mas só você se esforça para a conversa não morrer.', category: 'A' },
+      { text: 'Ela inicia novos assuntos e faz perguntas para te conhecer melhor.', category: 'D' }
+    ]
+  },
+  {
+    question: "Você já percebeu como alguns caras parecem prender a atenção de qualquer mulher sem esforço? O que você acha que eles têm de diferente?",
+    options: [
+      { text: 'Uma autoconfiança inabalável que eu simplesmente sinto que não possuo.', category: 'B' },
+      { text: 'Eles sabem exatamente o que falar para deixar a conversa instigante e divertida.', category: 'A' },
+      { text: 'Apenas sorte, dinheiro ou beleza física diferenciada.', category: 'C' },
+      { text: 'Eles usam uma estrutura lógica de comunicação que eu ainda não aprendi.', category: 'D' }
+    ]
+  },
+  {
+    question: "Na tentativa de não deixar o assunto morrer no meio do papo, qual costuma ser a sua postura padrão?",
+    options: [
+      { text: 'Faço várias perguntas seguidas sobre a rotina dela ("como foi seu dia?", "o que está fazendo?").', category: 'A' },
+      { text: 'Mando textões explicativos ou elogios longos para tentar demonstrar interesse real.', category: 'C' },
+      { text: 'Penso por minutos antes de responder para não falar nada de errado, o que gera conversas lentas.', category: 'B' },
+      { text: 'Fico esperando ela mandar mensagem primeiro para não parecer desesperado.', category: 'D' }
+    ]
+  },
+  {
+    question: "Qual é o seu maior medo ou receio interno quando decide iniciar uma conversa com ela?",
+    options: [
+      { text: 'Sentir que estou sendo inconveniente, chato ou incomodando o dia dela.', category: 'B' },
+      { text: 'O assunto sumir de repente e ficar aquele silêncio constrangedor.', category: 'A' },
+      { text: 'Ser ignorado por completo e ver que ela visualizou, mas não respondeu.', category: 'C' },
+      { text: 'Parecer bobo, bobinho ou amigável demais (cair na friendzone).', category: 'D' }
+    ]
+  },
+  {
+    question: "Como você se sente após passar dias tentando conversar com alguém, apenas para ver a interação esfriar sem qualquer motivo aparente?",
+    options: [
+      { text: 'Frustrado, sentindo que há algo de errado comigo ou com a minha personalidade.', category: 'A' },
+      { text: 'Esgotado mentalmente de tentar dar meu melhor e nunca ter reciprocidade.', category: 'C' },
+      { text: 'Conformado, achando que conquistar alguém por mensagem simplesmente não é para mim.', category: 'B' },
+      { text: 'Ansioso, checando as redes sociais dela a cada instante para ver se ela está online.', category: 'D' }
+    ]
+  },
+  {
+    question: "Qual destas frases você mais costuma usar para iniciar uma conversa no WhatsApp ou no Instagram?",
+    options: [
+      { text: '"Oi, tudo bem?" ou "Oi, boa noite!" (O clássico padrão).', category: 'B' },
+      { text: 'Comento algo muito específico sobre um Story que ela postou.', category: 'A' },
+      { text: 'Elogio a aparência dela ou alguma foto recente de forma marcante.', category: 'C' },
+      { text: 'Mando memes, figurinhas ou piadas para tentar quebrar o gelo.', category: 'D' }
+    ]
+  },
+  {
+    question: "Se você descobrisse que ter uma conversa envolvente não depende de beleza ou dinheiro, mas sim de uma estrutura de comunicação... Como reagiria?",
+    options: [
+      { text: 'Ficaria aliviado em saber que posso treinar isso como qualquer outra habilidade prática.', category: 'A' },
+      { text: 'Gostaria de entender essa estrutura agora para parar de cometer os mesmos erros.', category: 'C' },
+      { text: 'Ficaria um pouco desconfiado no começo, mas testaria com certeza.', category: 'B' },
+      { text: 'Perceberia que perdi meses sofrendo por algo que era apenas falta de método.', category: 'D' }
+    ]
+  },
+  {
+    question: "Imagine seu celular vibrando agora e, ao abrir, você vê uma mensagem dela interessada, querendo puxar assunto. Como seria sua rotina se isso acontecesse sempre?",
+    options: [
+      { text: 'Minha confiança subiria absurdamente; eu me sentiria muito mais seguro.', category: 'A' },
+      { text: 'Pararia de sofrer por ansiedade e não perderia mais tempo decifrando respostas frias.', category: 'B' },
+      { text: 'Teria facilidade para marcar encontros reais sem precisar insistir ou implorar.', category: 'C' },
+      { text: 'Sentiria que finalmente domino a dinâmica dos relacionamentos modernos.', category: 'D' }
+    ]
+  },
+  {
+    question: "Para gerarmos o seu diagnóstico exato sobre comunicação, você está disposto a encarar a verdade sobre os seus erros invisíveis no chat?",
+    options: [
+      { text: 'Sim, quero saber exatamente onde erro para mudar isso a partir de hoje.', category: 'A' },
+      { text: 'Sim, mesmo que doa, preciso entender por que minhas conversas dão errado.', category: 'B' },
+      { text: 'Prefiro apenas um caminho prático do que devo fazer a partir de agora.', category: 'C' },
+      { text: 'Estou pronto para mudar de postura e destravar minha conversa de vez.', category: 'D' }
+    ]
+  },
+  {
+    question: "Melhorar a conversa exige atitude. Se você receber as chaves para destravar suas mensagens hoje, você assume o compromisso de aplicar o que aprender?",
+    options: [
+      { text: 'Sim, assumo o compromisso total de testar novas formas de falar e agir.', category: 'A' },
+      { text: 'Sim, estou cansado dos mesmos resultados e farei o necessário para evoluir.', category: 'B' },
+      { text: 'Vou começar aplicando devagar, mas com certeza quero ver mudanças reais.', category: 'C' },
+      { text: 'Com certeza, estou extremamente motivado para transformar minha comunicação.', category: 'D' }
+    ]
+  }
+];
 
-document.addEventListener('DOMContentLoaded', () => {
+// ==========================================================================
+// PROFILE RESULT DATA
+// ==========================================================================
+const PROFILES = {
+  A: {
+    title: "O Interrogador Ansioso",
+    desc: "Você conduz as conversas como se fossem um questionário de entrevista de emprego. Por medo de receber silêncio ou vácuo, você emenda perguntas genéricas atrás de perguntas sem deixar espaço para a naturalidade.",
+    error: "O excesso de perguntas básicas ('o que faz?', 'tudo bem?', 'como foi seu dia?') cria um clima burocrático e cansativo. A conversa perde todo o mistério e a diversão rapidamente.",
+    reason: "A ansiedade pelo controle da conversa e o medo inconsciente de que o assunto acabe fazem você forçar o diálogo. Isso sobrecarrega a pessoa e faz com que ela responda de forma fria ou simplesmente suma."
+  },
+  B: {
+    title: "O Espectador Invisível",
+    desc: "Você joga excessivamente na defensiva. Para evitar parecer chato, inconveniente ou cometer deslizes, você prefere concordar com tudo ou enviar mensagens extremamente seguras e padronizadas.",
+    error: "Falta de atitude, personalidade e humor. Sua conversa não gera oscilações emocionais, o que faz você cair na lista de homens comuns do WhatsApp dela, recebendo apenas 'ok', 'blz' ou respostas monossilábicas.",
+    reason: "A timidez e o medo paralisante da rejeição fazem você se esconder atrás de uma postura neutra. No entanto, mulheres se conectam através de emoções e tensão sutil, coisas que a neutralidade mata por completo."
+  },
+  C: {
+    title: "O Emissor de Monólogos",
+    desc: "Você investe energia de forma desproporcional. Costuma enviar blocos longos de texto, fazer grandes elogios muito cedo e tentar provar o seu valor a cada linha, enquanto recebe pouquíssimo em troca.",
+    error: "Demonstrar disponibilidade extrema e validação gratuita. Quando você se esforça dez vezes mais do que ela para manter o papo ativo, você involuntariamente sinaliza alto desespero e baixa opção social.",
+    reason: "Você sente uma necessidade inconsciente de aprovação rápida. Ao se vender demais, você elimina a curiosidade dela, pois não há mistério a ser desvendado ou esforço a ser feito do lado dela."
+  }
+};
 
-    // --- Quiz Data (10 Persuasive Questions) ---
-    const quizData = [
-        {
-            title: "Qual é a sua maior dificuldade ao iniciar uma conversa com uma mulher que te interessa?",
-            subtitle: "Esta resposta define o ponto de partida do seu perfil.",
-            incentive: "Entender seu obstáculo inicial nos ajudará a criar a estratégia certa.",
-            options: [
-                { text: "Travar completamente e não saber o que falar por medo de rejeição", profileIdx: 0 },
-                { text: "Mandar um 'Oi, tudo bem?' genérico e acabar sendo ignorado", profileIdx: 2 },
-                { text: "Ficar pensando demais no assunto perfeito até perder a oportunidade", profileIdx: 0 },
-                { text: "Puxar assunto, mas a conversa parecer uma entrevista de emprego", profileIdx: 1 }
-            ]
-        },
-        {
-            title: "Quando você envia uma mensagem nas redes sociais, qual é a resposta mais comum?",
-            subtitle: "O padrão de respostas dela revela seu valor percebido imediato.",
-            incentive: "Respostas frias são apenas sintomas de uma comunicação de baixo impacto.",
-            options: [
-                { text: "Respostas curtas de apenas uma palavra (ex: 'sim', 'legal', emojis)", profileIdx: 2 },
-                { text: "Demora de horas ou dias para responder, mostrando desinteresse", profileIdx: 2 },
-                { text: "Ela visualiza a mensagem e simplesmente me deixa no vácuo", profileIdx: 2 },
-                { text: "A conversa flui no começo, mas logo esfria e morre sem motivo", profileIdx: 1 }
-            ]
-        },
-        {
-            title: "Com que frequência você sente que 'ficou sem assunto' no meio da conversa?",
-            subtitle: "A falta de assunto é o principal fator que faz as mulheres perderem o interesse.",
-            incentive: "Ficar sem assunto é uma falha de técnica conversacional, não de personalidade.",
-            options: [
-                { text: "Quase sempre. O silêncio fica constrangedor muito rápido", profileIdx: 0 },
-                { text: "Depois de alguns minutos, quando os temas óbvios (tempo, trabalho) acabam", profileIdx: 1 },
-                { text: "Raramente, mas sinto que o papo fica superficial e entediante", profileIdx: 1 },
-                { text: "Só consigo conversar bem se ela tomar a iniciativa e guiar o papo", profileIdx: 3 }
-            ]
-        },
-        {
-            title: "Onde você sente que comete os maiores erros na sua comunicação?",
-            subtitle: "O ambiente digital e o físico exigem dinâmicas totalmente diferentes.",
-            incentive: "Identificar o canal exato de atrito acelera sua evolução.",
-            options: [
-                { text: "No WhatsApp/Instagram: não consigo prender a atenção dela por texto", profileIdx: 2 },
-                { text: "Pessoalmente: a ansiedade me impede de ser eu mesmo e falar confiante", profileIdx: 0 },
-                { text: "Em ambos: sinto que me falta autoconfiança básica para interagir", profileIdx: 0 },
-                { text: "Consigo conversar, mas não sei como avançar para um convite ou flerte", profileIdx: 3 }
-            ]
-        },
-        {
-            title: "Como você costuma conduzir uma conversa quando está atraído por alguém?",
-            subtitle: "Mulheres se conectam por emoção. Homens tendem a usar apenas a lógica pura.",
-            incentive: "A comunicação magnética gera emoções intensas, não relatórios lógicos de fatos.",
-            options: [
-                { text: "Tento ser o cara 'legal e prestativo', mas sempre caio na Friendzone", profileIdx: 3 },
-                { text: "Foco em assuntos lógicos (rotina, trabalho) e o papo fica chato", profileIdx: 1 },
-                { text: "Fico com receio de demonstrar interesse e parecer invasivo ou inconveniente", profileIdx: 0 },
-                { text: "Tento impressionar falando demais de mim, parecendo arrogante", profileIdx: 1 }
-            ]
-        },
-        {
-            title: "Se você pudesse avaliar o impacto imediato da sua presença comunicativa, qual seria?",
-            subtitle: "O julgamento inicial sobre o seu valor ocorre nos primeiros 3 segundos.",
-            incentive: "Você precisa se destacar imediatamente na mente dela para não ser esquecido.",
-            options: [
-                { text: "Baixo impacto: sou visto apenas como 'mais um' na caixa de entrada", profileIdx: 2 },
-                { text: "Médio: ela responde por educação, mas sem nenhum entusiasmo real", profileIdx: 2 },
-                { text: "Inconstante: pareço interessante no início, mas perco valor ao falar", profileIdx: 1 },
-                { text: "Inexistente: evito puxar assunto pessoalmente para não passar vergonha", profileIdx: 0 }
-            ]
-        },
-        {
-            title: "Qual é o seu maior receio inconsciente ao tentar se aproximar de uma mulher atraente?",
-            subtitle: "O medo dita o tom da sua voz e a escolha das suas palavras.",
-            incentive: "O medo da rejeição desaparece quando você domina um método testado.",
-            options: [
-                { text: "Ser rejeitado publicamente e me sentir humilhado", profileIdx: 0 },
-                { text: "Ser rotulado como inconveniente ou que estou incomodando", profileIdx: 0 },
-                { text: "Descobrir que ela é 'muito superior' ou fora da minha realidade", profileIdx: 0 },
-                { text: "Não ser interessante o suficiente para prender a atenção dela", profileIdx: 1 }
-            ]
-        },
-        {
-            title: "Quem geralmente domina e dita o ritmo das conversas que você inicia?",
-            subtitle: "A liderança sutil da conversa determina o nível de respeito e atração gerados.",
-            incentive: "Saber liderar um diálogo com leveza é uma das maiores marcas de masculinidade.",
-            options: [
-                { text: "Ela domina: eu fico apenas respondendo e tentando agradar", profileIdx: 3 },
-                { text: "Fica um silêncio desconfortável onde nenhum dos dois sabe o que falar", profileIdx: 0 },
-                { text: "Eu tento forçar o controle, mas sinto que ela se afasta por pressão", profileIdx: 1 },
-                { text: "Deixamos fluir no piloto automático, o que costuma fazer o papo morrer", profileIdx: 2 }
-            ]
-        },
-        {
-            title: "Quantas vezes você já ouviu a frase 'Eu te vejo apenas como um amigo'?",
-            subtitle: "A ausência de tensão sexual na conversa cria a barreira intransponível da amizade.",
-            incentive: "A comunicação certa ativa os gatilhos de atração antes do bloqueio da amizade.",
-            options: [
-                { text: "Frequentemente: sempre acabo virando o conselheiro amoroso dela", profileIdx: 3 },
-                { text: "Algumas vezes: é frustrante porque me esforço muito para agradar", profileIdx: 3 },
-                { text: "Poucas vezes, pois prefiro sumir antes de ser rejeitado dessa forma", profileIdx: 0 },
-                { text: "Nunca cheguei a demonstrar interesse real para evitar a resposta", profileIdx: 0 }
-            ]
-        },
-        {
-            title: "O quanto você está decidido a dominar a arte da conversa e nunca mais ser ignorado?",
-            subtitle: "A habilidade de se comunicar com alto valor define seu futuro social e amoroso.",
-            incentive: "O compromisso com o seu desenvolvimento pessoal é o maior sinal de autoridade.",
-            options: [
-                { text: "Totalmente decidido: quero resolver isso de forma definitiva ainda hoje", profileIdx: 0 },
-                { text: "Decidido, contanto que seja um passo a passo simples e prático de aplicar", profileIdx: 1 },
-                { text: "Quero testar e ver se um método realmente funciona para o meu caso", profileIdx: 2 },
-                { text: "Gostaria de mudar, mas tenho receio de tentar algo diferente", profileIdx: 3 }
-            ]
-        }
-    ];
+// Fallback profile if something fails or is perfectly tied
+const DEFAULT_PROFILE = PROFILES.A;
 
-    // --- Profiles Data ---
-    const profiles = [
-        {
-            name: "O Bloqueado pela Ansiedade",
-            error: "Travar mentalmente e hesitar demais por medo inconsciente de receber uma rejeição.",
-            why: "Você coloca a aprovação feminina em um pedestal. Isso faz com que sua mente encare qualquer aproximação como uma situação de alto risco, gerando ansiedade física e mental que te paralisa nos momentos cruciais.",
-            how: "Você precisa blindar sua mente com uma mentalidade de desapego e dominar técnicas de quebra de gelo automáticas que reduzem a pressão inicial nos primeiros 3 segundos da conversa.",
-            benefits: [
-                "Técnica de 3 segundos para quebrar a ansiedade e falar com confiança.",
-                "Modelos de aproximação que eliminam a sensação de estar invadindo.",
-                "Exercício prático para construir uma postura corporal de alta autoridade.",
-                "Como encarar a rejeição de forma fria e transformá-la em aprendizado."
-            ]
-        },
-        {
-            name: "O Entrevistador Inofensivo",
-            error: "Conduzir conversas excessivamente lógicas, frias e previsíveis (estilo entrevista de emprego).",
-            why: "Por medo de errar ou ousar, você foca apenas em perguntas seguras (como rotina, trabalho, estudos). Embora seja educado, esse padrão gera tédio e remove qualquer sinal de atração física ou tensão sexual.",
-            how: "É necessário dominar a arte de criar ganchos emocionais nas respostas dela, provocando reações divertidas e sabendo transicionar o papo lógico para o flerte sutil e assertivo.",
-            benefits: [
-                "O método do 'Gancho de Salomão' para criar assunto infinito das respostas dela.",
-                "Como sair de assuntos tediosos e criar conversas divertidas e profundas.",
-                "Exemplos práticos de ganchos emocionais de alta atratividade.",
-                "Técnica para flertar de forma elegante sem parecer desesperado."
-            ]
-        },
-        {
-            name: "O Fantasma Digital (Invisível)",
-            error: "Ser constantemente ignorado, deixado no vácuo ou receber apenas respostas monossilábicas.",
-            why: "Suas mensagens se parecem com as de todos os outros homens na caixa de entrada dela. Sem gerar curiosidade imediata nas primeiras palavras, você é categorizado como desinteressante antes mesmo de ser lido.",
-            how: "Você deve aplicar ganchos de abertura focados em observações únicas e gatilhos mentais de curiosidade imediata, forçando uma resposta espontânea e empolgada.",
-            benefits: [
-                "Ganchos exatos para reviver conversas frias que morreram no histórico.",
-                "Como se destacar de dezenas de mensagens na caixa de entrada do Instagram.",
-                "O gatilho da curiosidade imediata: faça ela sentir urgência em te responder.",
-                "Como calibrar suas fotos e perfil digital para gerar alto valor visual."
-            ]
-        },
-        {
-            name: "O Conselheiro da Friendzone",
-            error: "Ser visto apenas como um 'bom amigo', confidente ou conselheiro sentimental.",
-            why: "Você conversa com ela de forma puramente amigável por muito tempo, sem inserir tensão verbal ou flerte. Ao agradar demais e concordar com tudo, você perde a postura de atração e cai na zona de amizade.",
-            how: "Aprenda a aplicar a 'tensão polarizada', alternando momentos de brincadeira e flerte direto, assumindo a liderança da conversa e deixando claras as suas intenções masculinas de forma polida.",
-            benefits: [
-                "Como reverter a Friendzone ativa e mudar o valor que ela enxerga em você.",
-                "Técnicas de tensão verbal para testar o interesse dela sem ser invasivo.",
-                "O segredo para fazer elogios inteligentes que geram atração, não bajulação.",
-                "Como guiar o papo rumo ao convite para um encontro sem hesitação."
-            ]
-        }
-    ];
+// ==========================================================================
+// STATE MANAGEMENT & VARIABLES
+// ==========================================================================
+let currentQuestionIndex = 0;
+const userAnswers = [];
 
-    // --- State Variables ---
-    let currentQuestionIdx = 0;
-    let scores = [0, 0, 0, 0]; // Tracks counts for profiles 0, 1, 2, 3
-    let confettiInterval;
+// DOM Elements
+const screenIntro = document.getElementById('screen-intro');
+const screenQuiz = document.getElementById('screen-quiz');
+const screenProcessing = document.getElementById('screen-processing');
+const screenResult = document.getElementById('screen-result');
 
-    // --- DOM Elements ---
-    const welcomeScreen = document.getElementById('welcome-screen');
-    const quizScreen = document.getElementById('quiz-screen');
-    const loadingScreen = document.getElementById('loading-screen');
-    const resultScreen = document.getElementById('result-screen');
+const btnStart = document.getElementById('btn-start');
+const btnRedirect = document.getElementById('btn-redirect');
+
+const currentQuestionNum = document.getElementById('current-question-num');
+const totalQuestionsNum = document.getElementById('total-questions-num');
+const progressBarFill = document.getElementById('progress-bar-fill');
+const questionText = document.getElementById('question-text');
+const optionsContainer = document.getElementById('options-container');
+
+const profileTitle = document.getElementById('profile-title');
+const profileDesc = document.getElementById('profile-desc');
+const profileError = document.getElementById('profile-error');
+const profileReason = document.getElementById('profile-reason');
+
+// SVG Icon Constants for Checkmarks
+const CHECK_SVG = `
+  <svg viewBox="0 0 24 24">
+    <polyline points="20 6 9 17 4 12"></polyline>
+  </svg>
+`;
+
+// ==========================================================================
+// RIPPLE EFFECT & CLICK DECORATORS
+// ==========================================================================
+function createRipple(event, element) {
+  const rect = element.getBoundingClientRect();
+  const circle = document.createElement('span');
+  const diameter = Math.max(rect.width, rect.height);
+  const radius = diameter / 2;
+
+  circle.style.width = circle.style.height = `${diameter}px`;
+  circle.style.left = `${event.clientX - rect.left - radius}px`;
+  circle.style.top = `${event.clientY - rect.top - radius}px`;
+  circle.classList.add('ripple');
+
+  // Remove existing ripples if clicked fast
+  const existingRipple = element.querySelector('.ripple');
+  if (existingRipple) {
+    existingRipple.remove();
+  }
+
+  element.appendChild(circle);
+}
+
+// ==========================================================================
+// NAVIGATION FUNCTIONS
+// ==========================================================================
+function transitionScreen(fromScreen, toScreen) {
+  fromScreen.classList.remove('active');
+  
+  setTimeout(() => {
+    toScreen.classList.add('active');
+  }, 400); // Wait for fade-out transition to complete
+}
+
+// ==========================================================================
+// QUIZ CORE LOGIC
+// ==========================================================================
+function initQuiz() {
+  currentQuestionIndex = 0;
+  userAnswers.length = 0;
+  totalQuestionsNum.textContent = QUESTIONS.length;
+  loadQuestion();
+}
+
+function loadQuestion() {
+  const currentQuestion = QUESTIONS[currentQuestionIndex];
+  
+  // Set question text & index
+  currentQuestionNum.textContent = currentQuestionIndex + 1;
+  questionText.textContent = currentQuestion.question;
+  
+  // Update progress bar
+  const progressPercent = ((currentQuestionIndex) / QUESTIONS.length) * 100;
+  progressBarFill.style.width = `${progressPercent}%`;
+
+  // Render options
+  optionsContainer.innerHTML = '';
+  currentQuestion.options.forEach((opt, idx) => {
+    const letter = String.fromCharCode(65 + idx); // A, B, C, D
     
-    const progressContainer = document.getElementById('progress-container');
-    const progressStepText = document.getElementById('progress-step-text');
-    const progressPercentage = document.getElementById('progress-percentage');
-    const progressFill = document.getElementById('progress-fill');
-    
-    const btnStartQuiz = document.getElementById('btn-start-quiz');
-    const questionCard = document.getElementById('question-card');
-    
-    const loaderPercentage = document.getElementById('loader-percentage');
-    const loadingBarFill = document.getElementById('loading-bar-fill');
-    
-    const profileTitle = document.getElementById('profile-title');
-    const diagBiggestError = document.getElementById('diagnostic-biggest-error');
-    const diagWhyHappens = document.getElementById('diagnostic-why-happens');
-    const diagHowToSolve = document.getElementById('diagnostic-how-to-solve');
-    const benefitsList = document.getElementById('benefits-list');
+    const card = document.createElement('button');
+    card.className = 'option-card';
+    card.innerHTML = `
+      <span class="option-letter">${letter}</span>
+      <span class="option-text">${escapeHtml(opt.text)}</span>
+    `;
 
-    // --- Welcome Screen Mockup Micro-animation ---
-    // Simulates an interactive typing effect on the landing screen mockup chat
+    // Handle Option Selection
+    card.addEventListener('click', (e) => {
+      createRipple(e, card);
+      selectOption(card, opt.category);
+    });
+
+    optionsContainer.appendChild(card);
+  });
+}
+
+function selectOption(selectedCard, category) {
+  // Highlight selected card
+  const cards = optionsContainer.querySelectorAll('.option-card');
+  cards.forEach(c => c.classList.remove('selected'));
+  selectedCard.classList.add('selected');
+
+  // Save answer
+  userAnswers.push(category);
+
+  // Disable pointer events on options to prevent double clicks during transition
+  optionsContainer.style.pointerEvents = 'none';
+
+  // Advance to next question or end quiz after selection delay
+  setTimeout(() => {
+    currentQuestionIndex++;
+    optionsContainer.style.pointerEvents = 'all';
+
+    if (currentQuestionIndex < QUESTIONS.length) {
+      loadQuestion();
+    } else {
+      // Final progress bar fill
+      progressBarFill.style.width = '100%';
+      setTimeout(() => {
+        transitionScreen(screenQuiz, screenProcessing);
+        runProcessingScreen();
+      }, 300);
+    }
+  }, 550); // Generous delay to see selection state and ripple animation
+}
+
+// ==========================================================================
+// PROCESSING SCREEN SIMULATION
+// ==========================================================================
+function runProcessingScreen() {
+  const steps = [
+    { id: 'step-0', duration: 1000 },
+    { id: 'step-1', duration: 1200 },
+    { id: 'step-2', duration: 1000 },
+    { id: 'step-3', duration: 1200 },
+    { id: 'step-4', duration: 800 }
+  ];
+
+  let currentStep = 0;
+
+  function runNextStep() {
+    if (currentStep >= steps.length) {
+      // Transition to Result Screen
+      setTimeout(() => {
+        calculateAndShowResult();
+      }, 400);
+      return;
+    }
+
+    const stepData = steps[currentStep];
+    const stepEl = document.getElementById(stepData.id);
+    
+    // Set active state
+    stepEl.classList.add('active');
+    
+    // Replace spinner icon with dynamic dot
+    const iconEl = stepEl.querySelector('.step-icon');
+    iconEl.innerHTML = '<div class="spinner-dot"></div>';
+
+    // Simulate work completion
     setTimeout(() => {
-        const typingBubble = welcomeScreen.querySelector('.mock-chat-bubble.sent');
-        if (typingBubble) {
-            typingBubble.innerHTML = "Na verdade, achei seu perfil interessante por um detalhe... 😉";
-        }
-    }, 2000);
+      // Mark as completed
+      stepEl.classList.remove('active');
+      stepEl.classList.add('completed');
+      iconEl.innerHTML = CHECK_SVG;
+      
+      currentStep++;
+      runNextStep();
+    }, stepData.duration);
+  }
 
-    // --- Event Listeners ---
-    btnStartQuiz.addEventListener('click', startQuiz);
+  // Initialize processing elements
+  steps.forEach(step => {
+    const el = document.getElementById(step.id);
+    el.classList.remove('active', 'completed');
+    el.querySelector('.step-icon').innerHTML = '';
+  });
 
-    // --- Functions ---
+  // Start sequential processing steps
+  setTimeout(runNextStep, 500);
+}
 
-    function startQuiz() {
-        // Smooth transition out welcome screen
-        welcomeScreen.classList.remove('active');
-        
-        // Show progress bar
-        progressContainer.style.display = 'flex';
-        
-        // Active quiz screen
-        quizScreen.classList.add('active');
-        
-        // Render first question
-        renderQuestion();
+// ==========================================================================
+// RESULT PROCESSING & ASSIGNMENT
+// ==========================================================================
+function calculateAndShowResult() {
+  // Count frequency of answers
+  const counts = { A: 0, B: 0, C: 0, D: 0 };
+  userAnswers.forEach(cat => {
+    counts[cat] = (counts[cat] || 0) + 1;
+  });
+
+  // Determine primary category
+  // Let's exclude D from primary diagnostic profiles since D represents ideal/solution responses.
+  // We rank A, B, and C to find their primary communication flaw.
+  let selectedCategory = 'A';
+  let maxCount = -1;
+
+  ['A', 'B', 'C'].forEach(cat => {
+    if (counts[cat] > maxCount) {
+      maxCount = counts[cat];
+      selectedCategory = cat;
     }
+  });
 
-    function renderQuestion() {
-        if (currentQuestionIdx >= quizData.length) {
-            // End of quiz, transition to loading screen
-            startLoading();
-            return;
-        }
+  // Tie-breaker: If D is somehow high or in case of equal weight, default to A or B based on specific weights
+  if (maxCount === 0 || !PROFILES[selectedCategory]) {
+    selectedCategory = 'A';
+  }
 
-        const data = quizData[currentQuestionIdx];
-        
-        // Update Progress Bar
-        const percentage = Math.round(((currentQuestionIdx + 1) / quizData.length) * 100);
-        progressStepText.textContent = `Pergunta ${currentQuestionIdx + 1} de ${quizData.length}`;
-        progressPercentage.textContent = `${percentage}%`;
-        progressFill.style.width = `${percentage}%`;
+  const profile = PROFILES[selectedCategory] || DEFAULT_PROFILE;
 
-        // Render question card contents
-        questionCard.innerHTML = `
-            <div class="question-header">
-                <span class="question-subtitle">${data.subtitle}</span>
-                <h2 class="question-title">${data.title}</h2>
-            </div>
-            
-            <div class="incentive-bar">
-                <i class="fa-solid fa-lightbulb" style="color: var(--primary);"></i>
-                <span>${data.incentive}</span>
-            </div>
-            
-            <div class="options-list">
-                ${data.options.map((opt, idx) => `
-                    <div class="option-item option-entrance-${idx}" data-profile-idx="${opt.profileIdx}" data-index="${idx}">
-                        <div class="option-content">
-                            <span class="option-badge">${String.fromCharCode(65 + idx)}</span>
-                            <span class="option-text">${opt.text}</span>
-                        </div>
-                        <div class="option-indicator">
-                            <div class="option-indicator-inner"></div>
-                        </div>
-                    </div>
-                `).join('')}
-            </div>
-        `;
+  // Inject content to UI
+  profileTitle.textContent = profile.title;
+  profileDesc.textContent = profile.desc;
+  profileError.textContent = profile.error;
+  profileReason.textContent = profile.reason;
 
-        // Add Click handlers to new options
-        const optionItems = questionCard.querySelectorAll('.option-item');
-        optionItems.forEach(item => {
-            item.addEventListener('click', handleOptionClick);
-        });
-    }
+  // Transition to Result Screen
+  transitionScreen(screenProcessing, screenResult);
+}
 
-    function handleOptionClick(e) {
-        const selectedOption = e.currentTarget;
-        
-        // Prevent double-clicking
-        const allOptions = questionCard.querySelectorAll('.option-item');
-        allOptions.forEach(opt => opt.style.pointerEvents = 'none');
+// ==========================================================================
+// UTILITY FUNCTIONS & EVENT LISTENERS
+// ==========================================================================
+function escapeHtml(text) {
+  const map = {
+    '&': '&amp;',
+    '<': '&lt;',
+    '>': '&gt;',
+    '"': '&quot;',
+    "'": '&#039;'
+  };
+  return text.replace(/[&<>"']/g, m => map[m]);
+}
 
-        // Visual feedback - Select state
-        selectedOption.classList.add('selected');
+// Start button click
+btnStart.addEventListener('click', (e) => {
+  createRipple(e, btnStart);
+  setTimeout(() => {
+    transitionScreen(screenIntro, screenQuiz);
+    initQuiz();
+  }, 400);
+});
 
-        // Ripple / Click expansion wave effect
-        createRippleEffect(e, selectedOption);
-
-        // Record score based on mapping
-        const profileIdx = parseInt(selectedOption.getAttribute('data-profile-idx'));
-        scores[profileIdx]++;
-
-        // Auto-advance delay for fluid experience
-        setTimeout(() => {
-            currentQuestionIdx++;
-            renderQuestion();
-        }, 550);
-    }
-
-    function createRippleEffect(event, element) {
-        const circle = document.createElement('span');
-        const diameter = Math.max(element.clientWidth, element.clientHeight);
-        const radius = diameter / 2;
-
-        const rect = element.getBoundingClientRect();
-        
-        circle.style.width = circle.style.height = `${diameter}px`;
-        circle.style.left = `${event.clientX - rect.left - radius}px`;
-        circle.style.top = `${event.clientY - rect.top - radius}px`;
-        circle.classList.add('ripple-wave');
-
-        element.appendChild(circle);
-        
-        setTimeout(() => {
-            circle.remove();
-        }, 500);
-    }
-
-    function startLoading() {
-        // Hide progress container
-        progressContainer.style.display = 'none';
-        
-        // Switch screens
-        quizScreen.classList.remove('active');
-        loadingScreen.classList.add('active');
-
-        // Simulating the loading phases & tick percentage
-        let progress = 0;
-        let activeStepIdx = 0;
-        
-        const steps = loadingScreen.querySelectorAll('.step-item');
-        steps[0].classList.add('active');
-
-        const interval = setInterval(() => {
-            progress += 1;
-            
-            // Update percentage and loading bar
-            loaderPercentage.textContent = `${progress}%`;
-            loadingBarFill.style.width = `${progress}%`;
-
-            // Step changes relative to percentage
-            if (progress === 15) {
-                markStepCompleted(0);
-                activeStepIdx = 1;
-                steps[1].classList.add('active');
-            } else if (progress === 35) {
-                markStepCompleted(1);
-                activeStepIdx = 2;
-                steps[2].classList.add('active');
-            } else if (progress === 55) {
-                markStepCompleted(2);
-                activeStepIdx = 3;
-                steps[3].classList.add('active');
-            } else if (progress === 75) {
-                markStepCompleted(3);
-                activeStepIdx = 4;
-                steps[4].classList.add('active');
-            } else if (progress === 90) {
-                markStepCompleted(4);
-                activeStepIdx = 5;
-                steps[5].classList.add('active');
-            }
-
-            if (progress >= 100) {
-                clearInterval(interval);
-                markStepCompleted(5);
-                
-                // Delay showing results for premium feeling
-                setTimeout(() => {
-                    showResults();
-                }, 800);
-            }
-        }, 45); // Takes about 4.5 seconds to build excitement
-    }
-
-    function markStepCompleted(index) {
-        const steps = loadingScreen.querySelectorAll('.step-item');
-        steps[index].classList.remove('active');
-        steps[index].classList.add('completed');
-        
-        const icon = steps[index].querySelector('.step-icon');
-        if (icon) {
-            icon.innerHTML = `<i class="fa-solid fa-check"></i>`;
-        }
-    }
-
-    function showResults() {
-        // Switch screens
-        loadingScreen.classList.remove('active');
-        resultScreen.classList.add('active');
-
-        // Compute chosen profile (the one with highest answers count)
-        let maxVal = -1;
-        let computedProfileIdx = 0;
-        
-        for (let i = 0; i < scores.length; i++) {
-            if (scores[i] > maxVal) {
-                maxVal = scores[i];
-                computedProfileIdx = i;
-            }
-        }
-
-        const profile = profiles[computedProfileIdx];
-
-        // Populate Result Elements
-        profileTitle.innerHTML = `Perfil: <span>${profile.name}</span>`;
-        diagBiggestError.textContent = profile.error;
-        diagWhyHappens.textContent = profile.why;
-        diagHowToSolve.textContent = profile.how;
-
-        // Custom CTA details based on profile (dynamic CRO)
-        benefitsList.innerHTML = profile.benefits.map(b => `
-            <div class="benefit-item">
-                <span class="benefit-icon"><i class="fa-solid fa-circle-check"></i></span>
-                <span>${b}</span>
-            </div>
-        `).join('');
-
-        // Smooth scroll to top of card for premium viewing
-        window.scrollTo({
-            top: 0,
-            behavior: 'smooth'
-        });
-
-        // Trigger discrete, premium red/dark confetti celebration
-        startConfetti();
-    }
-
-    // --- Premium Confetti Script (Canvas) ---
-    function startConfetti() {
-        const canvas = document.getElementById('confetti-canvas');
-        canvas.style.display = 'block';
-        const ctx = canvas.getContext('2d');
-        
-        let width = canvas.width = window.innerWidth;
-        let height = canvas.height = window.innerHeight;
-
-        window.addEventListener('resize', () => {
-            width = canvas.width = window.innerWidth;
-            height = canvas.height = window.innerHeight;
-        });
-
-        const colors = [
-            '#FF1E1E', // Intense Red
-            '#D40000', // Crimson Red
-            '#FF3B3B', // Light Red
-            '#FFFFFF', // White highlights
-            '#111111'  // Dark elements
-        ];
-
-        const particleCount = 85;
-        const particles = [];
-
-        for (let i = 0; i < particleCount; i++) {
-            particles.push({
-                x: Math.random() * width,
-                y: Math.random() * height - height,
-                r: Math.random() * 6 + 4,
-                d: Math.random() * particleCount,
-                color: colors[Math.floor(Math.random() * colors.length)],
-                tilt: Math.random() * 10 - 5,
-                tiltAngleIncremental: Math.random() * 0.07 + 0.02,
-                tiltAngle: 0
-            });
-        }
-
-        let animationFrameId;
-
-        function draw() {
-            ctx.clearRect(0, 0, width, height);
-
-            particles.forEach((p, index) => {
-                p.tiltAngle += p.tiltAngleIncremental;
-                p.y += (Math.cos(p.d) + 3 + p.r / 2) / 2;
-                p.x += Math.sin(p.tiltAngle);
-                p.tilt = Math.sin(p.tiltAngle - index / 3) * 15;
-
-                ctx.beginPath();
-                ctx.lineWidth = p.r;
-                ctx.strokeStyle = p.color;
-                ctx.moveTo(p.x + p.tilt + p.r / 2, p.y);
-                ctx.lineTo(p.x + p.tilt, p.y + p.tilt + p.r / 2);
-                ctx.stroke();
-            });
-
-            updateParticles();
-            animationFrameId = requestAnimationFrame(draw);
-        }
-
-        function updateParticles() {
-            for (let i = 0; i < particleCount; i++) {
-                let p = particles[i];
-                if (p.y > height) {
-                    particles[i] = {
-                        x: Math.random() * width,
-                        y: -20,
-                        r: p.r,
-                        d: p.d,
-                        color: p.color,
-                        tilt: p.tilt,
-                        tiltAngleIncremental: p.tiltAngleIncremental,
-                        tiltAngle: p.tiltAngle
-                    };
-                }
-            }
-        }
-
-        draw();
-
-        // Stop confetti after 6 seconds to keep it discrete and clean
-        setTimeout(() => {
-            cancelAnimationFrame(animationFrameId);
-            ctx.clearRect(0, 0, width, height);
-            canvas.style.display = 'none';
-        }, 6000);
-    }
+// Redirect button click
+btnRedirect.addEventListener('click', (e) => {
+  createRipple(e, btnRedirect);
+  setTimeout(() => {
+    window.location.href = 'https://euwilliamsantos.github.io/manualdesalomao.com/';
+  }, 400);
 });

@@ -1,228 +1,160 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>O Manual de Salomão | Diagnóstico de Atratividade Comunicativa</title>
-    <meta name="description" content="Descubra qual o seu perfil de comunicação e por que suas conversas com mulheres esfriam rapidamente. Faça o teste de 10 perguntas e obtenha o diagnóstico.">
-    <!-- FontAwesome for icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <!-- Main Style sheet -->
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Quiz interativo de comunicação e diagnóstico comportamental.">
+  <title>O Manual de Salomão </title>
+
+  <!-- CSS Stylesheet -->
+  <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
-    <!-- Subtle Premium Background Effect -->
-    <div class="bg-overlay"></div>
+  <div class="app-container">
 
-    <!-- Canvas for Confetti -->
-    <canvas id="confetti-canvas"></canvas>
+    <!-- ==========================================
+         1. TELA INICIAL (Intro Screen)
+         ========================================== -->
+    <div id="screen-intro" class="screen screen-centered active">
+      <div class="logo-badge">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+          <path d="M12 2L2 22h20L12 2zm0 3.99L18.47 18H5.53L12 5.99zM13 16h-2v2h2v-2zm0-6h-2v4h2v-4z" />
+        </svg>
+        <span> Seu diagnóstico começa aqui. </span>
+      </div>
 
-    <div class="app-container">
-        
-        <!-- Header -->
-        <header id="quiz-header">
-            <div class="logo-wrapper">
-                <span class="logo-dot"></span>
-                <span>Salomão Lab</span>
-            </div>
-        </header>
+      <h1 class="headline">
+        Descubra o erro que está <span>matando o interesse</span> delas no chat
+      </h1>
 
-        <!-- Dynamic Progress Bar (Visible during Quiz) -->
-        <div class="progress-container" id="progress-container">
-            <div class="progress-header">
-                <span class="progress-step-text" id="progress-step-text">Pergunta 1 de 10</span>
-                <span class="progress-percentage" id="progress-percentage">10%</span>
-            </div>
-            <div class="progress-track">
-                <div class="progress-fill" id="progress-fill"></div>
-            </div>
-        </div>
+      <p class="subheadline">
+        Este quiz rápido de 10 perguntas analisa seus hábitos de conversa por mensagem e revela por que você recebe
+        vácuo ou respostas frias.
+      </p>
 
-        <main>
-            <!-- 1. TELA INICIAL (WELCOME SCREEN) -->
-            <section class="screen active" id="welcome-screen">
-                <div class="hero-box">
-                    <span class="badge-tag"><i class="fa-solid fa-bolt"></i> Análise de Perfil Masculino</span>
-                    <h1 class="headline">
-                        Por que suas conversas com mulheres <span>sempre esfriam</span> ou acabam em vácuo?
-                    </h1>
-                    <p class="subheadline">
-                        Descubra em 2 minutos os maiores bloqueios inconscientes que matam a atração nas suas mensagens e como dominá-los ainda hoje.
-                    </p>
-
-                    <!-- Interactive Mockup preview -->
-                    <div class="welcome-mockup">
-                        <div class="mock-chat-bubble">
-                            Oi, tudo bem? O que você faz de bom hoje?
-                        </div>
-                        <div class="mock-chat-bubble sent">
-                            <span class="pulse-dot" style="margin-right: 6px; width: 6px; height: 6px; background-color: white; box-shadow: none;"></span> <em>Digitando...</em>
-                        </div>
-                    </div>
-
-                    <button class="btn-premium btn-pulse-subtle" id="btn-start-quiz">
-                        INICIAR DIAGNÓSTICO
-                        <i class="fa-solid fa-chevron-right"></i>
-                    </button>
-
-                    <div class="security-note">
-                        <svg viewBox="0 0 24 24">
-                            <path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-2 15l-4-4 1.41-1.41L10 13.17l7.59-7.59L19 7l-9 9z"/>
-                        </svg>
-                        <span>Diagnóstico 100% Anônimo & Seguro</span>
-                    </div>
-                </div>
-            </section>
-
-            <!-- 2. TELA DO QUIZ (DINAMIC QUESTIONS) -->
-            <section class="screen" id="quiz-screen">
-                <div class="question-card" id="question-card">
-                    <!-- Javascript will render question here -->
-                </div>
-            </section>
-
-            <!-- 3. TELA DE CARREGAMENTO (LOADING SCREEN) -->
-            <section class="screen" id="loading-screen">
-                <div class="loading-container">
-                    <div class="tech-loader-wrapper">
-                        <div class="loader-glow"></div>
-                        <div class="loader-ring"></div>
-                        <div class="loader-ring-active"></div>
-                        <div class="loader-ring-active-reverse"></div>
-                        <span class="loader-percentage" id="loader-percentage">0%</span>
-                    </div>
-                    
-                    <h2 class="headline" style="font-size: 1.5rem; max-width: 100%;">
-                        Processando seus Dados...
-                    </h2>
-
-                    <div class="loading-bar-track">
-                        <div class="loading-bar-fill" id="loading-bar-fill"></div>
-                    </div>
-
-                    <div class="loading-steps-list" id="loading-steps-list">
-                        <div class="step-item" id="step-0">
-                            <span class="step-icon">1</span>
-                            <span>Analisando suas respostas e padrão comportamental...</span>
-                        </div>
-                        <div class="step-item" id="step-1">
-                            <span class="step-icon">2</span>
-                            <span>Identificando seus maiores bloqueios na comunicação...</span>
-                        </div>
-                        <div class="step-item" id="step-2">
-                            <span class="step-icon">3</span>
-                            <span>Comparando seu perfil com mais de 5.000 homens...</span>
-                        </div>
-                        <div class="step-item" id="step-3">
-                            <span class="step-icon">4</span>
-                            <span>Detectando por que suas conversas esfriam rapidamente...</span>
-                        </div>
-                        <div class="step-item" id="step-4">
-                            <span class="step-icon">5</span>
-                            <span>Gerando seu diagnóstico de atratividade verbal...</span>
-                        </div>
-                        <div class="step-item" id="step-5">
-                            <span class="step-icon">6</span>
-                            <span>Preparando a recomendação personalizada do Manual de Salomão...</span>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-            <!-- 4. TELA DE RESULTADO (RESULT SCREEN) -->
-            <section class="screen" id="result-screen">
-                <div class="result-card">
-                    <div class="result-header">
-                        <span class="result-badge">Diagnóstico Concluído</span>
-                        <h2 class="result-profile-title" id="profile-title">
-                            Perfil: <span>O Comunicador Invisível</span>
-                        </h2>
-                    </div>
-
-                    <div class="diagnostic-grid">
-                        <!-- Diagnostic Item 1: Biggest Mistake -->
-                        <div class="diagnostic-item">
-                            <h3 class="diagnostic-title error">
-                                <i class="fa-solid fa-triangle-exclamation"></i>
-                                Seu maior erro na conversa
-                            </h3>
-                            <p class="diagnostic-desc" id="diagnostic-biggest-error">
-                                --
-                            </p>
-                        </div>
-
-                        <!-- Diagnostic Item 2: Why it happens -->
-                        <div class="diagnostic-item">
-                            <h3 class="diagnostic-title">
-                                <i class="fa-solid fa-circle-question"></i>
-                                Por que isso acontece
-                            </h3>
-                            <p class="diagnostic-desc" id="diagnostic-why-happens">
-                                --
-                            </p>
-                        </div>
-
-                        <!-- Diagnostic Item 3: How to solve -->
-                        <div class="diagnostic-item">
-                            <h3 class="diagnostic-title how-to">
-                                <i class="fa-solid fa-circle-check"></i>
-                                A Solução Definitiva
-                            </h3>
-                            <p class="diagnostic-desc" id="diagnostic-how-to-solve">
-                                --
-                            </p>
-                        </div>
-                    </div>
-
-                    <!-- Sales Copy & Pitch -->
-                    <div class="product-pitch">
-                        <p class="product-intro-badge">Recomendação Única</p>
-                        <h3 class="product-name">
-                            Destrave suas conversas com o <span>O Manual de Salomão</span>
-                        </h3>
-                        <p class="product-desc">
-                            O método passo a passo detalhado para você dominar os pilares da comunicação magnética, gerar conversas envolventes e nunca mais ficar sem assunto.
-                        </p>
-
-                        <!-- Dynamic benefits based on profiles -->
-                        <div class="benefits-list" id="benefits-list">
-                            <!-- JS will populate custom benefits -->
-                        </div>
-
-                        <!-- High Converting Sales Box -->
-                        <div class="cta-box">
-                            <p class="cta-box-title">Oferta Exclusiva para o seu Perfil</p>
-                            <div class="price-display">
-                                <span class="price-old">De R$ 97,00</span>
-                                <span class="price-new">Por R$ <span>19,90</span></span>
-                            </div>
-                            
-                            <a href="https://pay.kiwify.com.br/Yj8GRHa" target="_blank" class="btn-premium btn-pulse-subtle" style="max-width: 100%; text-decoration: none;" id="btn-checkout-cta">
-                                SIM! QUERO O MANUAL DE SALOMÃO
-                                <i class="fa-solid fa-arrow-right"></i>
-                            </a>
-                            
-                            <p class="payment-subtext">
-                                <i class="fa-solid fa-shield-halved"></i> Acesso imediato pelo e-mail • Garantia incondicional de 7 dias
-                            </p>
-                        </div>
-                    </div>
-                </div>
-            </section>
-        </main>
-
-        <!-- Footer -->
-        <footer>
-            <p>&copy; 2026 O Manual de Salomão. Todos os direitos reservados.</p>
-            <p style="margin-top: 10px;">
-                <a href="#">Termos de Uso</a> • <a href="#">Políticas de Privacidade</a>
-            </p>
-        </footer>
-
+      <button id="btn-start" class="btn-primary">
+        Começar Diagnóstico
+        <svg class="btn-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"
+          stroke-width="2.5">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+        </svg>
+      </button>
     </div>
 
-    <!-- Main JavaScript File -->
-    <script src="script.js"></script>
+    <!-- ==========================================
+         2. TELA DE PERGUNTAS (Quiz Screen)
+         ========================================== -->
+    <div id="screen-quiz" class="screen">
+      <div class="quiz-header">
+        <div class="progress-container">
+          <div class="progress-info">
+            PERGUNTA <span id="current-question-num">1</span> DE <span id="total-questions-num">10</span>
+          </div>
+        </div>
+        <div class="progress-bar-bg">
+          <div id="progress-bar-fill" class="progress-bar-fill"></div>
+        </div>
+        <h2 id="question-text" class="question-text">
+          Carregando pergunta...
+        </h2>
+      </div>
+
+      <div id="options-container" class="options-container">
+        <!-- Option Cards will be injected dynamically -->
+      </div>
+    </div>
+
+    <!-- ==========================================
+         3. TELA DE PROCESSAMENTO (Processing Screen)
+         ========================================== -->
+    <div id="screen-processing" class="screen screen-centered">
+      <div class="spinner-container">
+        <div class="spinner-ring"></div>
+        <svg class="spinner-logo" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+          stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round"
+            d="M9.663 17h4.673M12 3v1m6.364.364l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+        </svg>
+      </div>
+
+      <h3 class="processing-title">Gerando seu Diagnóstico...</h3>
+
+      <div class="processing-steps">
+        <div id="step-0" class="step-item">
+          <div class="step-icon">
+            <div class="spinner-dot"></div>
+          </div>
+          <span>Estamos analisando seu perfil...</span>
+        </div>
+        <div id="step-1" class="step-item">
+          <div class="step-icon"></div>
+          <span>Identificando seus hábitos de comunicação...</span>
+        </div>
+        <div id="step-2" class="step-item">
+          <div class="step-icon"></div>
+          <span>Comparando suas respostas...</span>
+        </div>
+        <div id="step-3" class="step-item">
+          <div class="step-icon"></div>
+          <span>Gerando seu diagnóstico...</span>
+        </div>
+        <div id="step-4" class="step-item">
+          <div class="step-icon"></div>
+          <span>Finalizando...</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==========================================
+         4. TELA DE RESULTADO (Result Screen)
+         ========================================== -->
+    <div id="screen-result" class="screen screen-centered">
+      <div class="result-header">
+        <div class="result-badge">Diagnóstico Concluído</div>
+        <h3 id="profile-title" class="profile-title">Carregando Perfil...</h3>
+      </div>
+
+      <div class="result-scrollable">
+        <div class="diagnosis-section">
+          <h4>Seu Perfil</h4>
+          <p id="profile-desc">Analisando dados...</p>
+        </div>
+        <div class="diagnosis-section">
+          <h4>Principal Erro</h4>
+          <p id="profile-error">Analisando dados...</p>
+        </div>
+        <div class="diagnosis-section">
+          <h4>Por que isso acontece</h4>
+          <p id="profile-reason">Analisando dados...</p>
+        </div>
+        <div class="diagnosis-section">
+          <h4>O Caminho de Mudança</h4>
+          <p>Você precisa entender que essa postura não é uma característica biológica ou um traço permanente de
+            personalidade. É apenas falta de método. Assim como qualquer outra habilidade prática, a comunicação
+            assertiva e magnética pode ser aprendida e desenvolvida com a técnica e as abordagens certas.</p>
+        </div>
+      </div>
+
+      <p class="result-cta">
+        Preparamos um conteúdo que mostra como desenvolver conversas mais naturais e envolventes.
+      </p>
+
+      <button id="btn-redirect" class="btn-primary">
+        Quero Descobrir
+        <svg class="btn-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"
+          stroke-width="2.5">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+        </svg>
+      </button>
+    </div>
+
+  </div>
+
+  <!-- JavaScript logic -->
+  <script src="script.js" defer></script>
 </body>
+
 </html>
